@@ -5,7 +5,7 @@ refunds and complaints. The agent answers, calls tools through an MCP server, an
 to a human when needed. Long chats are compacted without losing order IDs or refunds already
 issued. Business rules (refund window, refund limit) live in a config file and are enforced in code.
 
-**Live demo:** https://YOUR-WORKER.workers.dev
+**Live demo:** https://support-agent-6lqp.onrender.com/
 **Eval report:** [evals/report.md](evals/report.md)
 
 ## Architecture
