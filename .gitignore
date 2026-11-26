@@ -1,0 +1,12 @@
+.env
+.data/
+logs/
+data/raw/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+.wrangler/
+node_modules/
+python_modules/

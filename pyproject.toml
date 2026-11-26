@@ -1,0 +1,22 @@
+[project]
+name = "support-agent"
+version = "1.0.0"
+description = "Long-running customer support agent with a state graph, memory compaction and MCP tools"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+cloudflare = ["workers-py", "workers-runtime-sdk"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "tests"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B904"]
