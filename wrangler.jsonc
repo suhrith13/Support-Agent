@@ -1,0 +1,11 @@
+{
+  "name": "support-agent",
+  "main": "src/worker.py",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["python_workers"],
+  "kv_namespaces": [
+    { "binding": "THREADS", "id": "PASTE_YOUR_KV_NAMESPACE_ID_HERE" }
+  ],
+  "ai": { "binding": "AI" },
+  "vars": { "WORKERS_AI_MODEL": "@cf/meta/llama-3.1-8b-instruct-fp8-fast" }
+}
