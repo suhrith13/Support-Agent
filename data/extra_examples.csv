@@ -1,0 +1,99 @@
+id,text,intent,category,source
+EX-001,this is the worst service ever,complaint,FEEDBACK,handwritten
+EX-002,I am furious about this,complaint,FEEDBACK,handwritten
+EX-003,my package arrived broken,complaint,FEEDBACK,handwritten
+EX-004,the item is damaged,complaint,FEEDBACK,handwritten
+EX-005,this is unacceptable,complaint,FEEDBACK,handwritten
+EX-006,I am very disappointed with this order,complaint,FEEDBACK,handwritten
+EX-007,you people are useless,complaint,FEEDBACK,handwritten
+EX-008,the product stopped working after one day,complaint,FEEDBACK,handwritten
+EX-009,wrong item delivered,complaint,FEEDBACK,handwritten
+EX-010,the parcel was empty,complaint,FEEDBACK,handwritten
+EX-011,I am really angry right now,complaint,FEEDBACK,handwritten
+EX-012,terrible experience with your store,complaint,FEEDBACK,handwritten
+EX-013,my order arrived late and damaged,complaint,FEEDBACK,handwritten
+EX-014,"this is ridiculous, nothing works",complaint,FEEDBACK,handwritten
+EX-015,I'm unhappy with the quality,complaint,FEEDBACK,handwritten
+EX-016,the box was crushed and the item is broken,complaint,FEEDBACK,handwritten
+EX-017,I want to complain about the delivery,complaint,FEEDBACK,handwritten
+EX-018,"awful service, very upset",complaint,FEEDBACK,handwritten
+EX-019,it came late and the seller ignored me,complaint,FEEDBACK,handwritten
+EX-020,"still angry, nobody is helping me",complaint,FEEDBACK,handwritten
+EX-021,refund it please,get_refund,REFUND,handwritten
+EX-022,I want my money back,get_refund,REFUND,handwritten
+EX-023,give me a refund for that order,get_refund,REFUND,handwritten
+EX-024,please refund that order,get_refund,REFUND,handwritten
+EX-025,refund the full amount,get_refund,REFUND,handwritten
+EX-026,can I get a refund for it,get_refund,REFUND,handwritten
+EX-027,I need a refund,get_refund,REFUND,handwritten
+EX-028,refund me,get_refund,REFUND,handwritten
+EX-029,I'd like a refund for ORD-10001,get_refund,REFUND,handwritten
+EX-030,send my money back,get_refund,REFUND,handwritten
+EX-031,I want a partial refund of R$ 40,get_refund,REFUND,handwritten
+EX-032,refund R$ 50 for ORD-10002 please,get_refund,REFUND,handwritten
+EX-033,what's the status of that order,track_order,ORDER,handwritten
+EX-034,where is it,track_order,ORDER,handwritten
+EX-035,where is my package,track_order,ORDER,handwritten
+EX-036,has it shipped yet,track_order,ORDER,handwritten
+EX-037,when will it arrive,track_order,ORDER,handwritten
+EX-038,track it please,track_order,ORDER,handwritten
+EX-039,is my order on the way,track_order,ORDER,handwritten
+EX-040,what is happening with my order ORD-10011,track_order,ORDER,handwritten
+EX-041,cancel it,cancel_order,ORDER,handwritten
+EX-042,please cancel that order,cancel_order,ORDER,handwritten
+EX-043,"I don't want it anymore, cancel it",cancel_order,ORDER,handwritten
+EX-044,stop the order please,cancel_order,ORDER,handwritten
+EX-045,did my refund go through,track_refund,REFUND,handwritten
+EX-046,where is my refund,track_refund,REFUND,handwritten
+EX-047,has the refund been processed,track_refund,REFUND,handwritten
+EX-048,when will I get the refund money,track_refund,REFUND,handwritten
+EX-049,refund status please,track_refund,REFUND,handwritten
+EX-050,thanks,small_talk,SMALL_TALK,handwritten
+EX-051,thank you,small_talk,SMALL_TALK,handwritten
+EX-052,thank you so much,small_talk,SMALL_TALK,handwritten
+EX-053,ok,small_talk,SMALL_TALK,handwritten
+EX-054,okay,small_talk,SMALL_TALK,handwritten
+EX-055,great,small_talk,SMALL_TALK,handwritten
+EX-056,cool,small_talk,SMALL_TALK,handwritten
+EX-057,hello,small_talk,SMALL_TALK,handwritten
+EX-058,hi,small_talk,SMALL_TALK,handwritten
+EX-059,hey there,small_talk,SMALL_TALK,handwritten
+EX-060,good morning,small_talk,SMALL_TALK,handwritten
+EX-061,bye,small_talk,SMALL_TALK,handwritten
+EX-062,goodbye,small_talk,SMALL_TALK,handwritten
+EX-063,that's all,small_talk,SMALL_TALK,handwritten
+EX-064,yes,small_talk,SMALL_TALK,handwritten
+EX-065,no,small_talk,SMALL_TALK,handwritten
+EX-066,sure,small_talk,SMALL_TALK,handwritten
+EX-067,got it,small_talk,SMALL_TALK,handwritten
+EX-068,perfect,small_talk,SMALL_TALK,handwritten
+EX-069,alright,small_talk,SMALL_TALK,handwritten
+EX-070,refund ORD-10003,get_refund,REFUND,handwritten
+EX-071,refund order ORD-10012,get_refund,REFUND,handwritten
+EX-072,refund this order,get_refund,REFUND,handwritten
+EX-073,refund my order,get_refund,REFUND,handwritten
+EX-074,I want a refund,get_refund,REFUND,handwritten
+EX-075,money back for ORD-10001 please,get_refund,REFUND,handwritten
+EX-076,refund the order I mentioned,get_refund,REFUND,handwritten
+EX-077,track ORD-10001,track_order,ORDER,handwritten
+EX-078,check order ORD-10014,track_order,ORDER,handwritten
+EX-079,can you check my order,track_order,ORDER,handwritten
+EX-080,status of my order,track_order,ORDER,handwritten
+EX-081,order status,track_order,ORDER,handwritten
+EX-082,where is order ORD-10002,track_order,ORDER,handwritten
+EX-083,is ORD-10011 delivered yet,track_order,ORDER,handwritten
+EX-084,"hello, I need help",small_talk,SMALL_TALK,handwritten
+EX-085,"hi, can you help me",small_talk,SMALL_TALK,handwritten
+EX-086,I need help with something,small_talk,SMALL_TALK,handwritten
+EX-087,my email is [EMAIL],small_talk,SMALL_TALK,handwritten
+EX-088,you can call me at [PHONE],small_talk,SMALL_TALK,handwritten
+EX-089,my phone number is [PHONE],small_talk,SMALL_TALK,handwritten
+EX-090,here are my details,small_talk,SMALL_TALK,handwritten
+EX-091,"nothing else, thanks",small_talk,SMALL_TALK,handwritten
+EX-092,my blender arrived cracked,complaint,FEEDBACK,handwritten
+EX-093,the screen is scratched,complaint,FEEDBACK,handwritten
+EX-094,the item is defective,complaint,FEEDBACK,handwritten
+EX-095,the product is faulty,complaint,FEEDBACK,handwritten
+EX-096,it arrived broken and I'm annoyed,complaint,FEEDBACK,handwritten
+EX-097,cancel ORD-10010,cancel_order,ORDER,handwritten
+EX-098,cancel order ORD-10009 please,cancel_order,ORDER,handwritten
