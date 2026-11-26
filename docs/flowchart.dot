@@ -1,0 +1,48 @@
+digraph G {
+  rankdir=TB; nodesep=0.35; ranksep=0.45; pad=0.3;
+  graph [fontname="Helvetica", fontsize=22, label="Long-running Support Agent - how one customer message is handled", labelloc=t];
+  node [fontname="Helvetica", fontsize=12, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#5B6770", penwidth=1.3, margin="0.2,0.1"];
+  edge [fontname="Helvetica", fontsize=10, color="#5B6770"];
+
+  user [label="Customer message\nthread_id + text (+ optional document / image text)", fillcolor="#E8F1FB", color="#2F6DB5"];
+  load [label="1. LOAD STATE\nfind conversation by thread_id\nrecent messages + summary + facts ledger", fillcolor="#F3F3F3"];
+  guard [label="2. GUARD node\nclean text, cut to max length\ntreat all text as untrusted\ncheck for prompt injection", fillcolor="#FDF1E6", color="#C46A1B"];
+  inj [label="Injection found?", shape=diamond, style=filled, fillcolor="#FDF1E6", color="#C46A1B"];
+  refuse [label="Refuse politely\nno tools are called", fillcolor="#FBE7E7", color="#B33A3A"];
+  classify [label="3. UNDERSTAND node\nNaive Bayes intent (trained on Bitext)\nfind order IDs + amounts, update FACTS LEDGER\nhard rules: asked for human / 2 complaints -> escalate", fillcolor="#EAF6EC", color="#2E7D45"];
+  plan [label="4. DECIDE node\nLLM (Groq or Workers AI) returns JSON\nvalidated, retried once, else RULES brain\n(reply | call tool | escalate)", fillcolor="#EAF6EC", color="#2E7D45"];
+  limits [label="Step limit or\nturn timeout hit?", shape=diamond, style=filled, fillcolor="#FDF1E6", color="#C46A1B"];
+  tool [label="5. TOOL node (MCP client)\nJSON-RPC tools/call\nonly orders the customer gave\nretry on error or slow call", fillcolor="#EEE8F7", color="#6A4BA0"];
+  mcp [label="MCP SERVER\nget_order | issue_refund | cancel_order\ncreate_ticket | escalate_to_human\nchecks arguments", fillcolor="#EEE8F7", color="#6A4BA0"];
+  rules [label="BUSINESS RULES (config.json, enforced in code)\nrefund window, max auto refund,\nno double refunds, order must be delivered", fillcolor="#FFF7D6", color="#B08A00"];
+  db [label="Shop store\norders + refunds + tickets", shape=cylinder, fillcolor="#F3F3F3"];
+  escal [label="ESCALATE\nhand off to a human\n(asked for human, over limit,\nrepeated complaints, tool keeps failing)", fillcolor="#FBE7E7", color="#B33A3A"];
+  respond [label="6. RESPOND node\nbuild the reply\nvalidate the output shape", fillcolor="#E8F1FB", color="#2F6DB5"];
+  compact [label="7. COMPACT node\nif history > token limit:\nsummarise old messages, keep recent ones\nfacts ledger is NEVER summarised", fillcolor="#EAF6EC", color="#2E7D45"];
+  save [label="8. SAVE STATE + return reply", fillcolor="#F3F3F3"];
+  trace [label="TRACING (every node)\nstep name, latency ms, tokens, cost\nPII masked -> logs/trace.jsonl", shape=note, fillcolor="#FFFFFF", color="#888888"];
+
+  user -> load -> guard -> inj;
+  inj -> refuse [label="yes"];
+  inj -> classify [label="no"];
+  classify -> plan -> limits;
+  limits -> escal [label="yes"];
+  limits -> tool [label="no, action = tool"];
+  limits -> respond [label="no, action = reply"];
+  limits -> escal [label="no, action = escalate", style=dashed];
+  tool -> mcp; mcp -> rules [dir=both]; mcp -> db [dir=both];
+  tool -> plan [label="tool result", style=bold, color="#6A4BA0"];
+  tool -> escal [label="still failing\nafter retries", style=dashed];
+  escal -> respond; refuse -> respond;
+  respond -> compact -> save;
+  {rank=same; plan; trace}
+  plan -> trace [style=invis];
+
+  subgraph cluster_q {
+    label="Quality checks (run on every push in GitHub Actions)"; fontsize=13; style="rounded,dashed"; color="#888888";
+    node [fillcolor="#F7F7F7"];
+    lint [label="ruff lint"]; tests [label="pytest\n(unit + injection tests)"]; evals [label="20 eval conversations\npass rate vs threshold"]; dock [label="docker build"];
+    lint -> tests -> evals -> dock;
+  }
+  save -> lint [style=invis];
+}
